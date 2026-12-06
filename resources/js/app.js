@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initModalTriggers();
     initCopyButtons();
     initAutoDemoTour();
+    initWhatsAppBotShowcase();
 });
 
 function initNavigation() {
@@ -1465,4 +1466,319 @@ function initAutoDemoTour() {
             rafId = window.requestAnimationFrame(tick);
         }
     }
+}
+
+function initWhatsAppBotShowcase() {
+    document.querySelectorAll('[data-wa-bot-showcase]').forEach((root) => {
+        const raw = root.getAttribute('data-wa-scenarios');
+        if (!raw) {
+            return;
+        }
+
+        let scenarios = [];
+        try {
+            scenarios = JSON.parse(raw);
+        } catch (e) {
+            return;
+        }
+        if (scenarios.length === 0) {
+            return;
+        }
+
+        const chatBody = root.querySelector('[data-wa-chat-body]');
+        const statusEl = root.querySelector('[data-wa-status]');
+        const scenarioBtns = Array.from(root.querySelectorAll('[data-wa-scenario]'));
+        const replayBtn = root.querySelector('[data-wa-replay]');
+        const form = root.querySelector('[data-wa-form]');
+        const input = root.querySelector('[data-wa-input]');
+
+        let currentIdx = 0;
+        let timers = [];
+        let autoCycleTimer = null;
+        let userInteracted = false;
+
+        const escapeHtml = (str) =>
+            String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+
+        const clearTimers = () => {
+            timers.forEach((t) => clearTimeout(t));
+            timers = [];
+        };
+
+        const scrollToBottom = () => {
+            if (chatBody) {
+                chatBody.scrollTo({ top: chatBody.scrollHeight, behavior: 'smooth' });
+            }
+        };
+
+        const highlightScenarioButton = (idx) => {
+            scenarioBtns.forEach((btn, i) => {
+                const active = i === idx;
+                btn.classList.toggle('border-[#25D366]', active);
+                btn.classList.toggle('bg-[#25D366]/15', active);
+                btn.classList.toggle('shadow-lg', active);
+                btn.classList.toggle('border-white/12', !active);
+                btn.classList.toggle('bg-white/5', !active);
+            });
+        };
+
+        const appendTypingBubble = () => {
+            const el = document.createElement('div');
+            el.setAttribute('data-wa-typing', 'true');
+            el.className =
+                'wa-msg-pop mr-auto inline-flex items-center gap-1.5 rounded-2xl rounded-tl-sm bg-white px-3.5 py-2.5 shadow-xs border border-[#174D37]/10';
+            el.innerHTML = `
+                <span class="wa-typing-dot h-2 w-2 rounded-full bg-[#174D37]"></span>
+                <span class="wa-typing-dot h-2 w-2 rounded-full bg-[#25D366]"></span>
+                <span class="wa-typing-dot h-2 w-2 rounded-full bg-[#C5A36A]"></span>
+                <span class="ml-1 text-[10px] font-semibold text-[#5A7165]">Terra AI menyusun jawaban...</span>
+            `;
+            chatBody?.appendChild(el);
+            scrollToBottom();
+            return el;
+        };
+
+        const replyToCustomMessage = (text) => {
+            const q = text.toLowerCase();
+            let title = '🌱 Terra AI WhatsApp Assistant';
+            let answer =
+                'Terima kasih! Terra AI menggabungkan data SoilSense, WaterSense, EnviroSense, serta kearifan lokal lahan Anda. Untuk uji coba langsung dengan tim & sensor lapangan, klik tombol Chat WhatsApp di samping.';
+
+            if (q.includes('ph') || q.includes('tanah') || q.includes('pupuk') || q.includes('ec')) {
+                title = '🌱 Rekomendasi SoilSense & Pemulihan Tanah';
+                answer =
+                    'Untuk tanah masam/EC rendah, Terra AI menyarankan penambahan bahan organik matang lokal + penyesuaian pH bertahap serta pemupukan presisi (uji pilot Garut mencatat efisiensi pupuk 74%). Catatan: uji lab tetap dianjurkan untuk karbon organik.';
+            } else if (q.includes('air') || q.includes('siram') || q.includes('irigasi') || q.includes('hidroponik') || q.includes('stop')) {
+                title = '💧 Kontrol WaterSense & Irigasi Aman';
+                answer =
+                    'WaterSense memantau pH air, TDS/EC, suhu, level tandon & debit irigasi dengan interlock fail-safe. Uji awal smart hidroponik Sumedang mencatat hemat air 14%. Ketik STOP kapan saja untuk mematikan pompa secara darurat.';
+            } else if (q.includes('daun') || q.includes('hama') || q.includes('kuning') || q.includes('foto')) {
+                title = '📸 Kamera Diagnosa Visual AI';
+                answer =
+                    'Kirim foto daun yang jelas di WhatsApp AI Bot AGRONEX—Vision AI akan menganalisis gejala stres hara/kelembapan bersama data mikroklimat EnviroSense dan menyarankan langkah organik preventif.';
+            } else if (q.includes('surya') || q.includes('listrik') || q.includes('offline') || q.includes('baterai')) {
+                title = '☀️ EnergySense Panel Surya Off-Grid';
+                answer =
+                    'Node AGRONEX REGEN menggunakan panel surya + baterai LiFePO4 serta penyimpanan lokal Store-and-Forward, sehingga tetap bekerja stabil di lahan terpencil tanpa listrik PLN maupun saat sinyal internet terputus.';
+            }
+
+            if (statusEl) {
+                statusEl.textContent = 'sedang mengetik balasan Terra AI...';
+            }
+            const typing = appendTypingBubble();
+
+            const t = setTimeout(() => {
+                typing.remove();
+                if (statusEl) {
+                    statusEl.textContent = 'online · Terra AI Regeneratif';
+                }
+                const now = new Date();
+                const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+                const botEl = document.createElement('div');
+                botEl.className =
+                    'wa-msg-pop mr-auto max-w-[92%] rounded-2xl rounded-tl-sm bg-white px-3 py-2.5 text-xs shadow-xs border border-[#174D37]/12';
+                botEl.innerHTML = `
+                    <p class="text-[11px] font-extrabold text-[#174D37]">${escapeHtml(title)}</p>
+                    <p class="mt-1 leading-relaxed text-[#263C31]">${escapeHtml(answer)}</p>
+                    <p class="mt-1 text-right text-[9px] text-[#5A7165]">${hhmm}</p>
+                `;
+                chatBody?.appendChild(botEl);
+                scrollToBottom();
+            }, 1100);
+            timers.push(t);
+        };
+
+        const playScenario = (idx) => {
+            clearTimers();
+            currentIdx = (idx + scenarios.length) % scenarios.length;
+            highlightScenarioButton(currentIdx);
+            const sc = scenarios[currentIdx];
+
+            if (!chatBody) {
+                return;
+            }
+
+            chatBody.innerHTML = `
+                <div class="mx-auto w-fit rounded-full bg-white/85 px-3 py-0.5 text-[10px] font-semibold text-[#4D6257] shadow-2xs">
+                    Hari ini · Terenkripsi End-to-End · ${escapeHtml(sc.short)}
+                </div>
+            `;
+
+            if (statusEl) {
+                statusEl.textContent = 'online · Terra AI Regeneratif';
+            }
+
+            // Step 1: Outgoing farmer message pops in
+            timers.push(
+                setTimeout(() => {
+                    const photoHtml = sc.farmer_photo
+                        ? `<div class="mt-1.5 overflow-hidden rounded-xl border border-[#174D37]/15"><img src="${escapeHtml(sc.farmer_photo)}" alt="Foto lapangan petani" class="h-28 w-full object-cover"></div>`
+                        : '';
+                    const farmerBubble = document.createElement('div');
+                    farmerBubble.className =
+                        'wa-msg-pop ml-auto max-w-[86%] rounded-2xl rounded-tr-sm bg-[#D9FDD3] px-3 py-2 text-xs shadow-xs';
+                    farmerBubble.innerHTML = `
+                        <p class="text-[10px] font-bold text-[#174D37]">${escapeHtml(sc.farmer_name)}</p>
+                        ${photoHtml}
+                        <p class="mt-1 leading-relaxed text-[#13251D]">${escapeHtml(sc.farmer_msg)}</p>
+                        <p class="mt-1 text-right text-[9px] text-[#4D6257]">${escapeHtml(sc.time_in)} <span class="text-[#34B7F1] font-bold">✓✓</span></p>
+                    `;
+                    chatBody.appendChild(farmerBubble);
+                    scrollToBottom();
+                }, 180)
+            );
+
+            // Step 2: Live typing status + 3-dot animated bubble
+            let typingBubble = null;
+            timers.push(
+                setTimeout(() => {
+                    if (statusEl) {
+                        statusEl.textContent = sc.status || 'sedang mengetik...';
+                    }
+                    typingBubble = appendTypingBubble();
+                }, 780)
+            );
+
+            // Step 3: Rich structured AI Bot AGRONEX reply pops in
+            timers.push(
+                setTimeout(() => {
+                    if (typingBubble) {
+                        typingBubble.remove();
+                    }
+                    if (statusEl) {
+                        statusEl.textContent = 'online · Terra AI Regeneratif';
+                    }
+
+                    const metricsHtml = (sc.bot_metrics || [])
+                        .map(
+                            (m) => `
+                            <div class="rounded-lg bg-[#EDF3EC] px-2 py-1 border border-[#174D37]/10">
+                                <span class="block text-[9px] font-bold text-[#5A7165]">${escapeHtml(m.k)}</span>
+                                <span class="font-mono text-[10px] font-extrabold text-[#174D37]">${escapeHtml(m.v)}</span>
+                            </div>`
+                        )
+                        .join('');
+
+                    const bodyHtml = (sc.bot_body || [])
+                        .map((line) => `<p class="leading-relaxed text-[#263C31]">• ${escapeHtml(line)}</p>`)
+                        .join('');
+
+                    const quickHtml = (sc.quick_replies || [])
+                        .map(
+                            (qr) =>
+                                `<button type="button" data-wa-quick="${escapeHtml(qr)}" class="rounded-full border border-[#174D37]/20 bg-[#F8FAF7] px-2.5 py-1 text-[10px] font-bold text-[#174D37] transition hover:bg-[#174D37] hover:text-white cursor-pointer">${escapeHtml(qr)}</button>`
+                        )
+                        .join('');
+
+                    const botBubble = document.createElement('div');
+                    botBubble.className =
+                        'wa-msg-pop mr-auto max-w-[94%] rounded-2xl rounded-tl-sm bg-white px-3 py-2.5 text-xs shadow-xs border border-[#174D37]/12 space-y-2';
+                    botBubble.innerHTML = `
+                        <p class="text-[11px] font-extrabold text-[#174D37]">${escapeHtml(sc.icon)} ${escapeHtml(sc.bot_header)}</p>
+                        <div class="grid grid-cols-3 gap-1.5">${metricsHtml}</div>
+                        <div class="space-y-1 text-[11px]">${bodyHtml}</div>
+                        <div class="flex flex-wrap gap-1 pt-1 border-t border-[#174D37]/10">${quickHtml}</div>
+                        <p class="text-right text-[9px] text-[#5A7165]">${escapeHtml(sc.time_out)} · Terra AI Verified</p>
+                    `;
+                    chatBody.appendChild(botBubble);
+
+                    botBubble.querySelectorAll('[data-wa-quick]').forEach((qBtn) => {
+                        qBtn.addEventListener('click', () => {
+                            userInteracted = true;
+                            const label = qBtn.getAttribute('data-wa-quick') || '';
+                            const userTap = document.createElement('div');
+                            userTap.className =
+                                'wa-msg-pop ml-auto max-w-[80%] rounded-2xl rounded-tr-sm bg-[#D9FDD3] px-3 py-1.5 text-xs font-semibold text-[#13251D] shadow-xs';
+                            userTap.innerHTML = `${escapeHtml(label)} <span class="ml-1 text-[9px] text-[#34B7F1] font-bold">✓✓</span>`;
+                            chatBody.appendChild(userTap);
+                            scrollToBottom();
+                            replyToCustomMessage(label);
+                        });
+                    });
+
+                    scrollToBottom();
+                }, 1950)
+            );
+        };
+
+        scenarioBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                userInteracted = true;
+                if (autoCycleTimer) {
+                    clearInterval(autoCycleTimer);
+                    autoCycleTimer = null;
+                }
+                const idx = parseInt(btn.getAttribute('data-wa-scenario') || '0', 10);
+                playScenario(idx);
+            });
+        });
+
+        if (replayBtn) {
+            replayBtn.addEventListener('click', () => playScenario(currentIdx));
+        }
+
+        if (form && input) {
+            form.addEventListener('submit', (event) => {
+                event.preventDefault();
+                const msg = input.value.trim();
+                if (!msg) {
+                    return;
+                }
+                userInteracted = true;
+                if (autoCycleTimer) {
+                    clearInterval(autoCycleTimer);
+                    autoCycleTimer = null;
+                }
+                input.value = '';
+                const now = new Date();
+                const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+                const userBubble = document.createElement('div');
+                userBubble.className =
+                    'wa-msg-pop ml-auto max-w-[85%] rounded-2xl rounded-tr-sm bg-[#D9FDD3] px-3 py-2 text-xs shadow-xs';
+                userBubble.innerHTML = `
+                    <p class="leading-relaxed text-[#13251D]">${escapeHtml(msg)}</p>
+                    <p class="mt-0.5 text-right text-[9px] text-[#4D6257]">${hhmm} <span class="text-[#34B7F1] font-bold">✓✓</span></p>
+                `;
+                chatBody?.appendChild(userBubble);
+                scrollToBottom();
+                replyToCustomMessage(msg);
+            });
+        }
+
+        // Start smoothly when scrolled into view + auto-cycle scenarios while idle
+        let started = false;
+        const startShowcase = () => {
+            if (started) {
+                return;
+            }
+            started = true;
+            playScenario(0);
+            autoCycleTimer = setInterval(() => {
+                if (!userInteracted && !document.hidden) {
+                    playScenario(currentIdx + 1);
+                }
+            }, 9500);
+        };
+
+        if ('IntersectionObserver' in window) {
+            const io = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            startShowcase();
+                            io.disconnect();
+                        }
+                    });
+                },
+                { threshold: 0.2 }
+            );
+            io.observe(root);
+        } else {
+            startShowcase();
+        }
+    });
 }

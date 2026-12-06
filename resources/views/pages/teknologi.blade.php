@@ -90,6 +90,9 @@
         </div>
     </section>
 
+    {{-- Special Animated AI Bot AGRONEX on WhatsApp --}}
+    <x-whatsapp-ai-showcase :whatsapp-url="$brand['whatsapp_url']" :whatsapp-display="$brand['whatsapp_display']" />
+
     {{-- 4-Layer Open Modular Architecture --}}
     <section class="py-16 sm:py-20">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">

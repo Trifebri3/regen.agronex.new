@@ -49,6 +49,10 @@
                         <a href="#bukti-riset" class="inline-flex items-center gap-2 rounded-full border border-[#C5A36A]/70 bg-[#FAF5E8]/95 px-5 py-3.5 text-sm font-bold text-[#7A591C] backdrop-blur-sm transition hover:bg-[#F3EAD3]">
                             <span>3 HAKI · 3 Buku · 11 Riset</span>
                         </a>
+                        <a href="#ai-whatsapp-bot" class="inline-flex items-center gap-2 rounded-full border border-[#25D366]/55 bg-[#25D366]/15 px-4.5 py-3.5 text-sm font-bold text-[#0F3526] backdrop-blur-sm transition hover:bg-[#25D366] hover:text-[#062216]">
+                            <span class="h-2.5 w-2.5 rounded-full bg-[#25D366]"></span>
+                            <span>AI Bot WhatsApp</span>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -473,6 +477,9 @@
             </div>
         </div>
     </section>
+
+    {{-- SPECIAL SHOWCASE: ANIMATED AI BOT AGRONEX ON WHATSAPP --}}
+    <x-whatsapp-ai-showcase :whatsapp-url="$brand['whatsapp_url']" :whatsapp-display="$brand['whatsapp_display']" />
 
     {{-- SECTION 05: OUR TECHNOLOGY ECOSYSTEM (4 Modular Units + Terra AI) --}}
     <section class="py-20 sm:py-24">

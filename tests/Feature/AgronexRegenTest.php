@@ -38,13 +38,15 @@ class AgronexRegenTest extends TestCase
         $response->assertSee('images/covers/haki-01.webp');
         $response->assertSee('images/covers/buku-01.webp');
         $response->assertSee('11 Draft Abstrak Riset JTRDCS');
+        $response->assertSee('data-wa-bot-showcase', false);
+        $response->assertSee('AI Bot AGRONEX');
     }
 
     public function test_all_primary_and_document_pages_return_ok(): void
     {
         $routes = [
             route('regen') => ['Transisi Bertahap', 'Habibi Garden', 'Local Knowledge'],
-            route('teknologi') => ['Terra AI', 'Regenerative System Explorer', 'ESP32'],
+            route('teknologi') => ['Terra AI', 'Regenerative System Explorer', 'ESP32', 'AI Bot AGRONEX'],
             route('aplikasi') => ['Smart Drip Irrigation', 'Smart Hydroponics', 'Smart Microgreen', 'Smart Water Treatment'],
             route('dampak') => ['Impact Observatory', 'Petani Kentang Pangalengan', 'Smart Hidroponik Pesantren Khoerul Umam', 'Den Rawit Pamarican', 'Greenhouse Cerdas Desa Karyamukti, Garut', 'Cianjur Selatan', 'Field Note #001', 'NO. 01', 'NO. 16', 'foto-01.webp'],
             route('tim') => ['Tri Febriansah', 'Dinar Robiatul Adawiyah', 'Giyar Riad Nurfadhil', 'Jumadi, S.T., M.Cs.', 'images/tim/tri.webp', 'images/tim/dinar.webp', 'images/tim/giyar.webp'],
