@@ -69,6 +69,65 @@
                 <h4 data-explorer-title class="text-xl font-bold text-white">Smart Drip Irrigation</h4>
                 <p data-explorer-desc class="text-xs leading-relaxed text-[#DCE8DF]"></p>
 
+                {{-- Live Reactive SVG System Blueprint (Nodes light up as modules are toggled) --}}
+                <div class="overflow-hidden rounded-2xl border border-white/15 bg-[#081D15] p-3">
+                    <div class="mb-1.5 flex items-center justify-between text-[10px] font-mono">
+                        <span class="font-bold uppercase tracking-wider text-[#9ED197]">Skema Interkoneksi Live</span>
+                        <span class="text-[#C4D8CA]">Aktif = Terang</span>
+                    </div>
+                    <svg viewBox="0 0 380 156" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram interkoneksi modul sistem AGRONEX REGEN">
+                        {{-- Animated Connector Lines to Terra AI Hub --}}
+                        <path data-diagram-link="soilsense" d="M98 32 H138 V78 H148" stroke="#8EF5B1" stroke-width="2.2" class="animate-flow transition-opacity duration-300"/>
+                        <path data-diagram-link="water" d="M98 78 H148" stroke="#7DE2E5" stroke-width="2.2" class="animate-flow transition-opacity duration-300"/>
+                        <path data-diagram-link="enviro" d="M98 124 H138 V78 H148" stroke="#9ED197" stroke-width="2.2" class="animate-flow transition-opacity duration-300"/>
+                        <path data-diagram-link="energy" d="M190 42 V54" stroke="#F0C97D" stroke-width="2.2" class="animate-flow transition-opacity duration-300"/>
+                        <path data-diagram-link="actuator" d="M234 78 H274" stroke="#C5A36A" stroke-width="2.5" class="animate-flow transition-opacity duration-300"/>
+
+                        {{-- Left Sensor Nodes --}}
+                        <g data-diagram-node="soilsense" class="transition-opacity duration-300">
+                            <rect x="8" y="16" width="90" height="32" rx="9" fill="#174D37" stroke="#8EF5B1" stroke-width="1.5"/>
+                            <text x="18" y="31" fill="#FFFFFF" font-family="sans-serif" font-size="9.5" font-weight="800">SoilSense</text>
+                            <text x="18" y="42" fill="#BBD0C2" font-family="monospace" font-size="7.5">pH · EC · NPK</text>
+                        </g>
+                        <g data-diagram-node="water" class="transition-opacity duration-300">
+                            <rect x="8" y="62" width="90" height="32" rx="9" fill="#14585A" stroke="#7DE2E5" stroke-width="1.5"/>
+                            <text x="18" y="77" fill="#FFFFFF" font-family="sans-serif" font-size="9.5" font-weight="800">WaterSense</text>
+                            <text x="18" y="88" fill="#BCE3E2" font-family="monospace" font-size="7.5">pH · TDS · Debit</text>
+                        </g>
+                        <g data-diagram-node="enviro" class="transition-opacity duration-300">
+                            <rect x="8" y="108" width="90" height="32" rx="9" fill="#2E6244" stroke="#9ED197" stroke-width="1.5"/>
+                            <text x="18" y="123" fill="#FFFFFF" font-family="sans-serif" font-size="9.5" font-weight="800">EnviroSense</text>
+                            <text x="18" y="134" fill="#C4D8CA" font-family="monospace" font-size="7.5">RH · VPD · Hujan</text>
+                        </g>
+
+                        {{-- Top Solar Energy Node --}}
+                        <g data-diagram-node="energy" class="transition-opacity duration-300">
+                            <rect x="142" y="10" width="96" height="32" rx="9" fill="#5A4216" stroke="#F0C97D" stroke-width="1.5"/>
+                            <text x="155" y="25" fill="#F6E9D2" font-family="sans-serif" font-size="9.5" font-weight="800">EnergySense</text>
+                            <text x="155" y="36" fill="#E8D5B0" font-family="monospace" font-size="7.5">Solar LiFePO4</text>
+                        </g>
+
+                        {{-- Center Terra AI Hub --}}
+                        <g data-diagram-node="terra" class="transition-opacity duration-300">
+                            <rect x="148" y="54" width="86" height="50" rx="12" fill="#0F3526" stroke="#25D366" stroke-width="2"/>
+                            <text x="167" y="75" fill="#FFFFFF" font-family="sans-serif" font-size="11" font-weight="900">Terra AI</text>
+                            <text x="160" y="90" fill="#8EF5B1" font-family="monospace" font-size="7.5">EDGE &amp; CLOUD</text>
+                        </g>
+
+                        {{-- Right Actuator Node --}}
+                        <g data-diagram-node="actuator" class="transition-opacity duration-300">
+                            <rect x="274" y="54" width="98" height="50" rx="12" fill="#1D4433" stroke="#C5A36A" stroke-width="1.8"/>
+                            <text x="286" y="74" fill="#FFFFFF" font-family="sans-serif" font-size="9.5" font-weight="800">Actuator</text>
+                            <text x="286" y="86" fill="#E8D5B0" font-family="monospace" font-size="7.5">Pompa · Valve</text>
+                            <text x="286" y="96" fill="#C4D8CA" font-family="monospace" font-size="7.5">Fan · Misting</text>
+                        </g>
+
+                        {{-- Bottom Field Output Label --}}
+                        <rect x="148" y="120" width="224" height="22" rx="8" fill="#174D37" fill-opacity="0.5"/>
+                        <text x="160" y="134" fill="#DCE8DF" font-family="monospace" font-size="8" font-weight="700">OUTPUT: IRIGASI · NUTRISI · PEMULIHAN TANAH</text>
+                    </svg>
+                </div>
+
                 <div data-explorer-list class="space-y-2 pt-1"></div>
 
                 <div class="rounded-2xl border border-white/10 bg-white/5 p-4 space-y-2 text-xs">

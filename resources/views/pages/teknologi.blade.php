@@ -37,8 +37,9 @@
 
             <div class="grid gap-6 md:grid-cols-2">
                 @foreach($modules as $mod)
-                    <div class="flex flex-col justify-between rounded-3xl border border-[#174D37]/12 bg-white p-7 shadow-xs transition hover:border-[#174D37]/35 hover:shadow-md">
+                    <div class="flex flex-col justify-between rounded-3xl border border-[#174D37]/12 bg-white p-6 shadow-xs transition hover:border-[#174D37]/35 hover:shadow-md">
                         <div class="space-y-4">
+                            <x-tech-illustration :type="$mod['route_param']" class="w-full h-36" />
                             <div class="flex items-center justify-between">
                                 <span class="rounded-full px-3 py-1 text-xs font-bold" style="background-color: {{ $mod['badge_bg'] }}; color: {{ $mod['accent'] }};">
                                     {{ $mod['category'] }}

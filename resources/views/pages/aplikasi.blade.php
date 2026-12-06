@@ -24,8 +24,9 @@
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
             <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 @foreach($applications['flagship'] as $app)
-                    <div class="flex flex-col justify-between rounded-3xl border border-[#174D37]/12 bg-white p-7 shadow-xs transition hover:border-[#174D37]/35 hover:shadow-md">
+                    <div class="flex flex-col justify-between rounded-3xl border border-[#174D37]/12 bg-white p-6 shadow-xs transition hover:border-[#174D37]/35 hover:shadow-md">
                         <div class="space-y-4">
+                            <x-tech-illustration :type="$app['id']" class="w-full h-28" />
                             <div class="flex items-center justify-between">
                                 <span class="font-mono text-sm font-extrabold text-[#C5A36A]">{{ $app['number'] }}</span>
                                 <span class="rounded-full bg-[#EDF3EC] px-3 py-1 text-[11px] font-semibold text-[#174D37]">Modular &amp; Scalable</span>

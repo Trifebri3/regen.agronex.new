@@ -18,6 +18,10 @@
         </a>
     </div>
 
+    <div class="mt-6">
+        <x-tech-illustration type="terra-pipeline" class="w-full p-2.5 sm:p-3" />
+    </div>
+
     <div class="mt-6 flex flex-wrap gap-2.5">
         @foreach($terra['modes'] as $index => $mode)
             <button

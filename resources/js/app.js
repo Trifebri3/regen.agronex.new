@@ -247,6 +247,18 @@ function initSystemExplorer() {
                     listEl.innerHTML = '<p class="text-sm text-[#D7E6D5]">Pilih minimal satu modul untuk menyusun konfigurasi ekosistem.</p>';
                 }
             }
+
+            // Sync live reactive SVG architecture schematic nodes & connectors
+            root.querySelectorAll('[data-diagram-node]').forEach((node) => {
+                const id = node.getAttribute('data-diagram-node');
+                const active = selected.has(id);
+                node.style.opacity = active ? '1' : '0.24';
+            });
+            root.querySelectorAll('[data-diagram-link]').forEach((link) => {
+                const id = link.getAttribute('data-diagram-link');
+                const active = selected.has(id) && (selected.has('terra') || id === 'energy');
+                link.style.opacity = active ? '1' : '0.12';
+            });
         };
 
         presetBtns.forEach((btn) => {
