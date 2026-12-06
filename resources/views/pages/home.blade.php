@@ -247,11 +247,14 @@
                     <a href="{{ route('regen') }}" class="text-sm font-semibold text-[#174D37] hover:underline">Pelajari Akar Masalah &amp; Filosofi →</a>
                 </div>
                 <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                    @foreach($challenges as $item)
-                        <div class="rounded-2xl border border-[#174D37]/10 bg-white p-5 transition hover:border-[#174D37]/30 hover:shadow-sm">
-                            <span class="inline-block rounded-full bg-[#EDF3EC] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#174D37]">{{ $item['metric'] }}</span>
-                            <h4 class="mt-3 text-base font-bold text-[#13251D]">{{ $item['title'] }}</h4>
-                            <p class="mt-1.5 text-xs leading-relaxed text-[#4D6257]">{{ $item['description'] }}</p>
+                    @foreach($challenges as $idx => $item)
+                        <div class="overflow-hidden rounded-2xl border border-[#174D37]/10 bg-white p-4 transition hover:border-[#174D37]/30 hover:shadow-md flex flex-col gap-3">
+                            <x-narrative-illustration :type="'problem-'.$idx" class="w-full h-24" />
+                            <div>
+                                <span class="inline-block rounded-full bg-[#EDF3EC] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#174D37]">{{ $item['metric'] }}</span>
+                                <h4 class="mt-2.5 text-base font-bold text-[#13251D]">{{ $item['title'] }}</h4>
+                                <p class="mt-1.5 text-xs leading-relaxed text-[#4D6257]">{{ $item['description'] }}</p>
+                            </div>
                         </div>
                     @endforeach
                 </div>
@@ -611,8 +614,16 @@
                     <p class="text-sm leading-relaxed text-[#4D6257] sm:text-base">
                         Petani telah mengenali karakter lahannya jauh sebelum sensor hadir. AGRONEX REGEN hadir bukan untuk menggantikan pengetahuan lokal tersebut, melainkan mendokumentasikan, menghubungkan, dan memperkuatnya secara etis melalui ilmu pengetahuan dan teknologi.
                     </p>
-                    <div class="rounded-2xl bg-[#E9E7DB]/70 p-4 text-xs leading-relaxed text-[#3B4C43]">
-                        <strong class="text-[#174D37]">Etika Kepemilikan Pengetahuan:</strong> Setiap dokumentasi kearifan lokal mencatat wilayah asal, persetujuan komunitas, serta menghormati pengetahuan yang perlu dijaga.
+                    <div class="overflow-hidden rounded-2xl border border-[#174D37]/12 bg-white shadow-xs">
+                        <div class="relative aspect-[16/9] overflow-hidden bg-[#DCE7DA]">
+                            <img src="{{ asset('images/dokumentasi/thumb/foto-06.webp') }}" loading="lazy" decoding="async" alt="Dialog langsung tim AGRONEX REGEN bersama petani hortikultura Jawa Barat" class="h-full w-full object-cover">
+                            <span class="absolute left-3 bottom-3 rounded-full bg-[#0F3526]/90 px-3 py-1 font-mono text-[10px] font-bold text-[#E8D5B0] backdrop-blur-xs">
+                                Validasi ±70 Petani · 8 Kabupaten Jabar
+                            </span>
+                        </div>
+                        <div class="bg-[#E9E7DB]/60 p-3.5 text-xs leading-relaxed text-[#3B4C43]">
+                            <strong class="text-[#174D37]">Etika Kepemilikan Pengetahuan:</strong> Setiap dokumentasi kearifan lokal mencatat wilayah asal, persetujuan komunitas, serta menghormati pengetahuan yang perlu dijaga.
+                        </div>
                     </div>
                     <a href="{{ route('regen') }}#kearifan-lokal" class="inline-flex items-center gap-2 text-sm font-semibold text-[#174D37] hover:underline">
                         <span>Jelajahi Integrasi Kearifan Lokal</span>
@@ -620,12 +631,15 @@
                     </a>
                 </div>
 
-                <div class="lg:col-span-7 grid gap-3 sm:grid-cols-2">
-                    @foreach(array_slice($localKnowledge, 0, 6) as $lk)
-                        <div class="rounded-2xl border border-[#174D37]/10 bg-white p-4">
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-[#C5A36A]">{{ $lk['origin'] }}</span>
-                            <h3 class="mt-1 text-sm font-bold text-[#13251D]">{{ $lk['practice'] }}</h3>
-                            <p class="mt-1.5 text-xs leading-relaxed text-[#4D6257]">{{ $lk['integration'] }}</p>
+                <div class="lg:col-span-7 grid gap-3.5 sm:grid-cols-2">
+                    @foreach(array_slice($localKnowledge, 0, 6) as $idx => $lk)
+                        <div class="rounded-2xl border border-[#174D37]/10 bg-white p-4 shadow-2xs transition hover:border-[#174D37]/30 hover:shadow-sm space-y-2.5">
+                            <x-narrative-illustration :type="'local-'.$idx" class="w-full h-20" />
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-[#C5A36A]">{{ $lk['origin'] }}</span>
+                                <h3 class="mt-0.5 text-sm font-bold text-[#13251D]">{{ $lk['practice'] }}</h3>
+                                <p class="mt-1 text-xs leading-relaxed text-[#4D6257]">{{ $lk['integration'] }}</p>
+                            </div>
                         </div>
                     @endforeach
                 </div>
@@ -642,12 +656,34 @@
                     </p>
                 </div>
 
+                @php
+                    $stagePhotos = [
+                        '/images/dokumentasi/thumb/foto-06.webp',
+                        '/images/dokumentasi/thumb/foto-19.webp',
+                        '/images/dokumentasi/thumb/foto-15.webp',
+                        '/images/dokumentasi/thumb/foto-04.webp',
+                        '/images/dokumentasi/thumb/foto-02.webp',
+                    ];
+                @endphp
                 <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-                    @foreach($communityModel as $stage)
-                        <div class="rounded-2xl border border-[#174D37]/10 bg-white p-5">
-                            <span class="font-mono text-xs font-bold text-[#C5A36A]">TAHAP {{ $stage['step'] }}</span>
-                            <h3 class="mt-2 text-sm font-bold text-[#13251D]">{{ $stage['title'] }}</h3>
-                            <p class="mt-1.5 text-xs leading-relaxed text-[#4D6257]">{{ $stage['desc'] }}</p>
+                    @foreach($communityModel as $idx => $stage)
+                        <div class="group overflow-hidden rounded-2xl border border-[#174D37]/12 bg-white shadow-xs transition hover:-translate-y-1 hover:shadow-md flex flex-col">
+                            <div class="relative aspect-[16/10] overflow-hidden bg-[#DCE7DA]">
+                                <img
+                                    src="{{ asset(ltrim($stagePhotos[$idx] ?? $stagePhotos[0], '/')) }}"
+                                    loading="lazy"
+                                    decoding="async"
+                                    alt="Tahap {{ $stage['step'] }} — {{ $stage['title'] }}"
+                                    class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                                >
+                                <span class="absolute left-2.5 top-2.5 rounded-lg bg-[#0F3526]/90 px-2 py-0.5 font-mono text-[10px] font-extrabold text-[#E8D5B0]">
+                                    TAHAP {{ $stage['step'] }}
+                                </span>
+                            </div>
+                            <div class="p-4 flex-1">
+                                <h3 class="text-sm font-bold text-[#13251D]">{{ $stage['title'] }}</h3>
+                                <p class="mt-1.5 text-xs leading-relaxed text-[#4D6257]">{{ $stage['desc'] }}</p>
+                            </div>
                         </div>
                     @endforeach
                 </div>

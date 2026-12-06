@@ -161,12 +161,34 @@
                 </p>
             </div>
 
+            @php
+                $stagePhotos = [
+                    '/images/dokumentasi/thumb/foto-06.webp',
+                    '/images/dokumentasi/thumb/foto-19.webp',
+                    '/images/dokumentasi/thumb/foto-15.webp',
+                    '/images/dokumentasi/thumb/foto-04.webp',
+                    '/images/dokumentasi/thumb/foto-02.webp',
+                ];
+            @endphp
             <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5 reveal">
-                @foreach($communityModel as $stage)
-                    <div class="rounded-2xl border border-white/12 bg-white/6 p-5">
-                        <span class="font-mono text-xs font-bold text-[#E8D5B0]">{{ $stage['step'] }}</span>
-                        <h3 class="mt-2 text-base font-bold text-white">{{ $stage['title'] }}</h3>
-                        <p class="mt-2 text-xs leading-relaxed text-[#C4D8CA]">{{ $stage['desc'] }}</p>
+                @foreach($communityModel as $idx => $stage)
+                    <div class="group overflow-hidden rounded-2xl border border-white/15 bg-white/8 flex flex-col transition hover:border-[#E8D5B0]/50">
+                        <div class="relative aspect-[16/10] overflow-hidden bg-[#142D22]">
+                            <img
+                                src="{{ asset(ltrim($stagePhotos[$idx] ?? $stagePhotos[0], '/')) }}"
+                                loading="lazy"
+                                decoding="async"
+                                alt="Tahap {{ $stage['step'] }} — {{ $stage['title'] }}"
+                                class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                            >
+                            <span class="absolute left-2.5 top-2.5 rounded-lg bg-[#0B2219]/90 px-2 py-0.5 font-mono text-[10px] font-extrabold text-[#E8D5B0]">
+                                TAHAP {{ $stage['step'] }}
+                            </span>
+                        </div>
+                        <div class="p-4 flex-1">
+                            <h3 class="text-sm font-bold text-white">{{ $stage['title'] }}</h3>
+                            <p class="mt-1.5 text-xs leading-relaxed text-[#C4D8CA]">{{ $stage['desc'] }}</p>
+                        </div>
                     </div>
                 @endforeach
             </div>
