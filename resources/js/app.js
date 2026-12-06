@@ -775,10 +775,13 @@ function initValidationMap() {
                 center: [-7.2, 107.92],
                 zoom: 9,
             });
-            streetLayer = window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                attribution: '&copy; OpenStreetMap contributors',
-                maxZoom: 19,
-            }).addTo(leafletMap);
+            streetLayer = window.L.tileLayer(
+                'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
+                {
+                    attribution: 'Tiles &copy; Esri — Topographic Map',
+                    maxZoom: 19,
+                }
+            ).addTo(leafletMap);
 
             satelliteLayer = window.L.tileLayer(
                 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
