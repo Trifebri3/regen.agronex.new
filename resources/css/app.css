@@ -1,0 +1,164 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+@source '../js/**/*.js';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Plus Jakarta Sans', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --color-forest: #174D37;
+    --color-canopy: #0F3526;
+    --color-living: #6F9D69;
+    --color-sage: #EDF3EC;
+    --color-earth: #C5A36A;
+    --color-sand: #E9E7DB;
+    --color-canvas: #F8FAF7;
+    --color-ink: #13251D;
+    --color-muted: #4D6257;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        background-color: var(--color-canvas);
+        color: var(--color-ink);
+    }
+
+    body {
+        font-family: var(--font-sans);
+        background-color: var(--color-canvas);
+        color: var(--color-ink);
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+    }
+}
+
+/* Signature 4-Leaf Botanical Mosaic from AGRONEX REGEN Visual Direction */
+.leaf-tl {
+    border-radius: 6px 56% 6px 56%;
+}
+.leaf-tr {
+    border-radius: 56% 6px 56% 6px;
+}
+.leaf-bl {
+    border-radius: 56% 6px 56% 6px;
+}
+.leaf-br {
+    border-radius: 6px 56% 6px 56%;
+}
+
+/* Subtle topographic scientific grid overlay */
+.bg-topo-grid {
+    background-image:
+        radial-gradient(circle at 1px 1px, rgba(23, 77, 55, 0.08) 1px, transparent 0);
+    background-size: 28px 28px;
+}
+
+/* Soft botanical mist gradient matching mockup */
+.bg-mist-band {
+    background: linear-gradient(180deg, #F8FAF7 0%, #EEF4EC 52%, #F8FAF7 100%);
+}
+
+/* Scroll reveal animations */
+.reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+/* Animated signal line for ecosystem / sensor diagrams */
+@keyframes flowDash {
+    to {
+        stroke-dashoffset: -48;
+    }
+}
+.animate-flow {
+    stroke-dasharray: 6 6;
+    animation: flowDash 2.2s linear infinite;
+}
+
+@keyframes gentleFloat {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+}
+.animate-float {
+    animation: gentleFloat 5s ease-in-out infinite;
+}
+
+/* Custom scientific range slider */
+input[type='range'].regen-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    border-radius: 999px;
+    background: #DCE7DA;
+    outline: none;
+}
+input[type='range'].regen-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 999px;
+    background: #174D37;
+    border: 3px solid #F8FAF7;
+    box-shadow: 0 2px 8px rgba(15, 53, 38, 0.28);
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+input[type='range'].regen-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.12);
+}
+input[type='range'].regen-slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 999px;
+    background: #174D37;
+    border: 3px solid #F8FAF7;
+    box-shadow: 0 2px 8px rgba(15, 53, 38, 0.28);
+    cursor: pointer;
+}
+
+/* Leaflet map custom styling */
+.leaflet-container {
+    font-family: var(--font-sans) !important;
+    background: #E7EFE6 !important;
+    z-index: 10;
+}
+.agronex-map-pin {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    background: #174D37;
+    color: #FFFFFF;
+    border: 3px solid #FFFFFF;
+    box-shadow: 0 6px 18px rgba(15, 53, 38, 0.35);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.agronex-map-pin:hover,
+.agronex-map-pin.is-active {
+    transform: scale(1.18);
+    background: #C5A36A;
+}
