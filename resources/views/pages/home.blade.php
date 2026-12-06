@@ -698,7 +698,10 @@
                     </div>
                     <div class="mt-6 grid grid-cols-2 gap-3.5 sm:grid-cols-4">
                         @foreach($team['partners'] as $partner)
-                            <div class="group flex flex-col items-center justify-between rounded-2xl border border-[#174D37]/10 bg-[#F8FAF7] p-4 text-center transition hover:-translate-y-0.5 hover:border-[#174D37]/30 hover:bg-white hover:shadow-md">
+                            <div class="group relative flex flex-col items-center justify-between rounded-2xl border p-4 text-center transition hover:-translate-y-0.5 hover:bg-white hover:shadow-md {{ !empty($partner['featured']) ? 'border-[#C5A36A] bg-[#FAF5E8]/75 ring-1 ring-[#C5A36A]/35' : 'border-[#174D37]/10 bg-[#F8FAF7] hover:border-[#174D37]/30' }}">
+                                @if(!empty($partner['featured']))
+                                    <span class="mb-2 rounded-full bg-[#174D37] px-2.5 py-0.5 font-mono text-[9px] font-extrabold uppercase tracking-wider text-[#E8D5B0]">Ekosistem Induk</span>
+                                @endif
                                 <div class="flex h-20 w-full items-center justify-center rounded-xl bg-white p-2.5 border border-[#174D37]/8">
                                     <img
                                         src="{{ asset(ltrim($partner['logo'], '/')) }}"
@@ -710,7 +713,7 @@
                                 </div>
                                 <div class="mt-3">
                                     <p class="text-xs font-extrabold leading-snug text-[#13251D]">{{ $partner['name'] }}</p>
-                                    <p class="mt-0.5 text-[10px] font-medium text-[#5A7165]">{{ $partner['type'] }}</p>
+                                    <p class="mt-0.5 text-[10px] font-medium leading-snug {{ !empty($partner['featured']) ? 'text-[#7A591C] font-semibold' : 'text-[#5A7165]' }}">{{ $partner['type'] }}</p>
                                 </div>
                             </div>
                         @endforeach

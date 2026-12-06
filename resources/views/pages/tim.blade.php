@@ -128,7 +128,7 @@
                     <h3 class="text-xl font-bold text-[#E8D5B0]">Mitra Strategis &amp; Lapangan</h3>
                     <div class="grid gap-3 sm:grid-cols-2">
                         @foreach($team['partners'] as $partner)
-                            <div class="flex items-center gap-3 rounded-2xl border border-white/12 bg-white/8 p-3 transition hover:bg-white/12">
+                            <div class="flex items-center gap-3 rounded-2xl border p-3 transition hover:bg-white/12 {{ !empty($partner['featured']) ? 'border-[#C5A36A] bg-[#C5A36A]/15 sm:col-span-2' : 'border-white/12 bg-white/8' }}">
                                 <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white p-1.5 shadow-xs">
                                     <img
                                         src="{{ asset(ltrim($partner['logo'], '/')) }}"
@@ -139,8 +139,13 @@
                                     >
                                 </div>
                                 <div class="min-w-0">
-                                    <p class="text-xs font-bold leading-snug text-white truncate">{{ $partner['name'] }}</p>
-                                    <p class="mt-0.5 text-[10px] text-[#9ED197] line-clamp-1">{{ $partner['type'] }}</p>
+                                    <div class="flex flex-wrap items-center gap-1.5">
+                                        <p class="text-xs font-bold leading-snug text-white truncate">{{ $partner['name'] }}</p>
+                                        @if(!empty($partner['featured']))
+                                            <span class="rounded-full bg-[#C5A36A] px-2 py-0.5 font-mono text-[9px] font-extrabold text-[#0F3526]">EKOSISTEM INDUK</span>
+                                        @endif
+                                    </div>
+                                    <p class="mt-0.5 text-[10px] leading-snug {{ !empty($partner['featured']) ? 'text-[#F5E6C8]' : 'text-[#9ED197] line-clamp-2' }}">{{ $partner['type'] }}</p>
                                 </div>
                             </div>
                         @endforeach
