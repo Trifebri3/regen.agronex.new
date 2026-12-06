@@ -1522,10 +1522,10 @@ function initWhatsAppBotShowcase() {
             scenarioBtns.forEach((btn, i) => {
                 const active = i === idx;
                 btn.classList.toggle('border-[#25D366]', active);
-                btn.classList.toggle('bg-[#25D366]/15', active);
+                btn.classList.toggle('bg-[#25D366]/18', active);
                 btn.classList.toggle('shadow-lg', active);
                 btn.classList.toggle('border-white/12', !active);
-                btn.classList.toggle('bg-white/5', !active);
+                btn.classList.toggle('bg-[#071E15]/80', !active);
             });
         };
 
@@ -1547,24 +1547,29 @@ function initWhatsAppBotShowcase() {
 
         const replyToCustomMessage = (text) => {
             const q = text.toLowerCase();
-            let title = '🌱 Terra AI WhatsApp Assistant';
+            let badge = 'TERRA AI';
+            let title = 'Terra AI WhatsApp Assistant';
             let answer =
                 'Terima kasih! Terra AI menggabungkan data SoilSense, WaterSense, EnviroSense, serta kearifan lokal lahan Anda. Untuk uji coba langsung dengan tim & sensor lapangan, klik tombol Chat WhatsApp di samping.';
 
             if (q.includes('ph') || q.includes('tanah') || q.includes('pupuk') || q.includes('ec')) {
-                title = '🌱 Rekomendasi SoilSense & Pemulihan Tanah';
+                badge = 'SOILSENSE AI';
+                title = 'Rekomendasi SoilSense & Pemulihan Tanah';
                 answer =
                     'Untuk tanah masam/EC rendah, Terra AI menyarankan penambahan bahan organik matang lokal + penyesuaian pH bertahap serta pemupukan presisi (uji pilot Garut mencatat efisiensi pupuk 74%). Catatan: uji lab tetap dianjurkan untuk karbon organik.';
             } else if (q.includes('air') || q.includes('siram') || q.includes('irigasi') || q.includes('hidroponik') || q.includes('stop')) {
-                title = '💧 Kontrol WaterSense & Irigasi Aman';
+                badge = 'WATERSENSE';
+                title = 'Kontrol WaterSense & Irigasi Aman';
                 answer =
                     'WaterSense memantau pH air, TDS/EC, suhu, level tandon & debit irigasi dengan interlock fail-safe. Uji awal smart hidroponik Sumedang mencatat hemat air 14%. Ketik STOP kapan saja untuk mematikan pompa secara darurat.';
-            } else if (q.includes('daun') || q.includes('hama') || q.includes('kuning') || q.includes('foto')) {
-                title = '📸 Kamera Diagnosa Visual AI';
+            } else if (q.includes('daun') || q.includes('hama') || q.includes('kuning') || q.includes('foto') || q.includes('organik')) {
+                badge = 'VISION AI';
+                title = 'Kamera Diagnosa Visual AI';
                 answer =
                     'Kirim foto daun yang jelas di WhatsApp AI Bot AGRONEX—Vision AI akan menganalisis gejala stres hara/kelembapan bersama data mikroklimat EnviroSense dan menyarankan langkah organik preventif.';
-            } else if (q.includes('surya') || q.includes('listrik') || q.includes('offline') || q.includes('baterai')) {
-                title = '☀️ EnergySense Panel Surya Off-Grid';
+            } else if (q.includes('surya') || q.includes('listrik') || q.includes('offline') || q.includes('baterai') || q.includes('cuaca')) {
+                badge = 'ENERGYSENSE';
+                title = 'EnergySense Panel Surya Off-Grid';
                 answer =
                     'Node AGRONEX REGEN menggunakan panel surya + baterai LiFePO4 serta penyimpanan lokal Store-and-Forward, sehingga tetap bekerja stabil di lahan terpencil tanpa listrik PLN maupun saat sinyal internet terputus.';
             }
@@ -1585,8 +1590,11 @@ function initWhatsAppBotShowcase() {
                 botEl.className =
                     'wa-msg-pop mr-auto max-w-[92%] rounded-2xl rounded-tl-sm bg-white px-3 py-2.5 text-xs shadow-xs border border-[#174D37]/12';
                 botEl.innerHTML = `
-                    <p class="text-[11px] font-extrabold text-[#174D37]">${escapeHtml(title)}</p>
-                    <p class="mt-1 leading-relaxed text-[#263C31]">${escapeHtml(answer)}</p>
+                    <div class="flex items-center gap-1.5">
+                        <span class="rounded bg-[#174D37] px-1.5 py-0.5 font-mono text-[9px] font-extrabold text-white">${escapeHtml(badge)}</span>
+                        <p class="text-[11px] font-extrabold text-[#174D37]">${escapeHtml(title)}</p>
+                    </div>
+                    <p class="mt-1.5 leading-relaxed text-[#263C31]">${escapeHtml(answer)}</p>
                     <p class="mt-1 text-right text-[9px] text-[#5A7165]">${hhmm}</p>
                 `;
                 chatBody?.appendChild(botEl);
@@ -1681,7 +1689,10 @@ function initWhatsAppBotShowcase() {
                     botBubble.className =
                         'wa-msg-pop mr-auto max-w-[94%] rounded-2xl rounded-tl-sm bg-white px-3 py-2.5 text-xs shadow-xs border border-[#174D37]/12 space-y-2';
                     botBubble.innerHTML = `
-                        <p class="text-[11px] font-extrabold text-[#174D37]">${escapeHtml(sc.icon)} ${escapeHtml(sc.bot_header)}</p>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <span class="rounded bg-[#174D37] px-1.5 py-0.5 font-mono text-[9px] font-extrabold text-white">${escapeHtml(sc.tag || 'TERRA AI')}</span>
+                            <p class="text-[11px] font-extrabold text-[#174D37]">${escapeHtml(sc.bot_header)}</p>
+                        </div>
                         <div class="grid grid-cols-3 gap-1.5">${metricsHtml}</div>
                         <div class="space-y-1 text-[11px]">${bodyHtml}</div>
                         <div class="flex flex-wrap gap-1 pt-1 border-t border-[#174D37]/10">${quickHtml}</div>
