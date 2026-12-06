@@ -126,11 +126,22 @@
 
                 <div class="lg:col-span-5 rounded-3xl border border-white/12 bg-white/5 p-6 space-y-4">
                     <h3 class="text-xl font-bold text-[#E8D5B0]">Mitra Strategis &amp; Lapangan</h3>
-                    <div class="grid gap-2.5 sm:grid-cols-2">
+                    <div class="grid gap-3 sm:grid-cols-2">
                         @foreach($team['partners'] as $partner)
-                            <div class="rounded-xl border border-white/10 bg-white/5 p-3">
-                                <p class="text-xs font-bold text-white">{{ $partner['name'] }}</p>
-                                <p class="mt-0.5 text-[10px] text-[#9ED197]">{{ $partner['type'] }}</p>
+                            <div class="flex items-center gap-3 rounded-2xl border border-white/12 bg-white/8 p-3 transition hover:bg-white/12">
+                                <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white p-1.5 shadow-xs">
+                                    <img
+                                        src="{{ asset(ltrim($partner['logo'], '/')) }}"
+                                        alt="Logo {{ $partner['name'] }}"
+                                        loading="lazy"
+                                        decoding="async"
+                                        class="max-h-full max-w-full object-contain"
+                                    >
+                                </div>
+                                <div class="min-w-0">
+                                    <p class="text-xs font-bold leading-snug text-white truncate">{{ $partner['name'] }}</p>
+                                    <p class="mt-0.5 text-[10px] text-[#9ED197] line-clamp-1">{{ $partner['type'] }}</p>
+                                </div>
                             </div>
                         @endforeach
                     </div>

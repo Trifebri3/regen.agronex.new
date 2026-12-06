@@ -156,9 +156,14 @@ class AgronexRegenTest extends TestCase
             $this->assertFileExists(public_path(ltrim($member['photo'], '/')));
         }
 
+        foreach (AgronexData::team()['partners'] as $partner) {
+            $this->assertFileExists(public_path(ltrim($partner['logo'], '/')));
+        }
+
         $this->assertDirectoryDoesNotExist(public_path('haki'));
         $this->assertDirectoryDoesNotExist(public_path('buku'));
         $this->assertDirectoryDoesNotExist(public_path('abstrak'));
         $this->assertDirectoryDoesNotExist(public_path('tim'));
+        $this->assertDirectoryDoesNotExist(public_path('mitra'));
     }
 }

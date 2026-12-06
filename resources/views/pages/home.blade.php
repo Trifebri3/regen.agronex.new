@@ -688,13 +688,31 @@
                     @endforeach
                 </div>
 
-                <div class="rounded-3xl border border-[#174D37]/10 bg-white p-6 sm:p-8">
-                    <p class="text-xs font-bold uppercase tracking-widest text-[#6F9D69]">Jejaring Mitra &amp; Ekosistem Kolaborasi</p>
-                    <div class="mt-4 flex flex-wrap gap-2.5">
+                <div class="rounded-3xl border border-[#174D37]/12 bg-white p-6 sm:p-8 shadow-xs">
+                    <div class="flex flex-wrap items-end justify-between gap-3">
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-widest text-[#6F9D69]">Jejaring Mitra &amp; Ekosistem Kolaborasi</p>
+                            <h3 class="mt-1 text-xl font-extrabold text-[#13251D]">Didukung Mitra Komunitas, Riset, Industri &amp; Pemerintah</h3>
+                        </div>
+                        <a href="{{ route('tim') }}#kolaborasi" class="text-xs font-bold text-[#174D37] hover:underline">Jadi Mitra Kolaborasi →</a>
+                    </div>
+                    <div class="mt-6 grid grid-cols-2 gap-3.5 sm:grid-cols-4">
                         @foreach($team['partners'] as $partner)
-                            <span class="rounded-full border border-[#174D37]/12 bg-[#F8FAF7] px-4 py-2 text-xs font-semibold text-[#174D37]">
-                                {{ $partner['name'] }}
-                            </span>
+                            <div class="group flex flex-col items-center justify-between rounded-2xl border border-[#174D37]/10 bg-[#F8FAF7] p-4 text-center transition hover:-translate-y-0.5 hover:border-[#174D37]/30 hover:bg-white hover:shadow-md">
+                                <div class="flex h-20 w-full items-center justify-center rounded-xl bg-white p-2.5 border border-[#174D37]/8">
+                                    <img
+                                        src="{{ asset(ltrim($partner['logo'], '/')) }}"
+                                        alt="Logo {{ $partner['name'] }}"
+                                        loading="lazy"
+                                        decoding="async"
+                                        class="max-h-full max-w-full object-contain transition duration-300 group-hover:scale-105"
+                                    >
+                                </div>
+                                <div class="mt-3">
+                                    <p class="text-xs font-extrabold leading-snug text-[#13251D]">{{ $partner['name'] }}</p>
+                                    <p class="mt-0.5 text-[10px] font-medium text-[#5A7165]">{{ $partner['type'] }}</p>
+                                </div>
+                            </div>
                         @endforeach
                     </div>
                 </div>
